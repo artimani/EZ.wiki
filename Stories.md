@@ -1,24 +1,24 @@
 **User**
 
-* As a user, I need to be able to register on EZ and to complete this section User MUST ACCEPT the terms and conditions.
-* As a User, I need to be able to register my Credit card for the payments.`The card registration might be through picture analysis`
+* As a user, I need to be able to register on EZ ,Send a verification code tp check the contact number and email.and to complete this section User MUST ACCEPT the terms and conditions.
+* As a User, I need to be able to register my Credit card for the payments.`The card registration might be through the picture analysis`
 * As a User, I need to be able to localize myself.
 * As a User, I need to be able to correct my location.
 * As a User, I need to be able to send a request for the service.
+* As a User, I need to be able to chose the hours which I am available for a service .
 * As a User, I need to be able to cancel a request `cancellation has a fixed rate`.
 * As a User, I need to be able to request a service for special date and time.
 * As a User, I need to be able to receive text or call from employee or operator.
 * As a User, I need to be able to see my payments.
-* As a User, I need to be able to change my card.
+* As a User, I need to be able to change my credit card.
 * As a User, I need to be able to rank the employee services `and if there is a bad ranking a text box for explanation`.
-* As a User, I need to be able to invite my friends to join and get promoted.
+* As a User, I need to be able to invite my friends to join and get promotion code.
 * As a User, I need to be able to give a tip.
 
 **Employee**
 * As an Employee, I need to be able to localize my self `Real Time`.
 * As an Employee, I need to be able to see the list of my services `Real Time`.
-* As an Employee, I need to be able to accept a service request.
-* As an Employee, I need to be able to Cancel a service request.
+* As an Employee, I need to be able to accept/Cancel a service request.
 * As an Employee, I need to be able to send a text, photo or call to the designated users `Only active request`.
 * As an Employee, I need to be able to notify operator and user when the service is done.
 * As an Employee, I need to be able to rate users.
