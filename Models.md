@@ -1,7 +1,5 @@
 ###  [USER]
-
  `{     
-
    "name" (string),      
    "owner": {     
          kind: (enum["user", "community"]),     
