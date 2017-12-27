@@ -1,5 +1,5 @@
 
-# Company
+> * 1. Company
 `
 {
    "name" (string),
