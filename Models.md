@@ -1,5 +1,5 @@
 
-[Company]
+Company
 
 {
    "name" (string),
