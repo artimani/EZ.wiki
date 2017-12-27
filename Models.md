@@ -1,5 +1,5 @@
 
-> * 1. Company
+>  Company
 `
 {
    "name" (string),
