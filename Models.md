@@ -1,10 +1,8 @@
 ###  [USER]
  `{     
    "name" (string),          
-
    "owner": { 
-    
-         kind: (enum["user", "community"]),     
+             kind: (enum["user", "community"]),     
          item: (_id) the id of the owner     
    },       
    "branch" (string),
