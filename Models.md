@@ -1,6 +1,6 @@
 
-Company
-
+# Company
+`
 {
    "name" (string),
    "owner": {
@@ -13,3 +13,4 @@ Company
    "addresses" : ([_id]) ,
    "phoneNumbers" : ([_id])
 }
+`
