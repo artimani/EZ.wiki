@@ -2,7 +2,7 @@
 >  Company
 `
 {
-   "name" (string),</br>
+   "name" (string),<\br>
    "owner": {
        kind: (enum["user", "community"]),
        item: (_id) the id of the owner
