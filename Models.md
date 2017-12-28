@@ -40,37 +40,35 @@
 ###  [Location (embedded)]
      {
        "UserLocation":{
-           "owner": {
-                kind: (enum["Operator,Employee,User"]),
-                item: (_id) the id of the owner
-                "type": {type: String, required: true, enum: ['Point']},
-                "coordinates": [{type: Number, required: true}]
+               "type": {type: String, required: true, enum: ['Point']},
+               "coordinates": [{type: Number, required: true}]
                      },
         "EmpLocation":{
-           "owner": {
-                kind: (enum["Operator,Employee,User"]),
-                item: (_id) the id of the owner
-                "type": {type: String, required: true, enum: ['Point']},
-                "coordinates": [{type: Number, required: true}]
+               "type": {type: String, required: true, enum: ['Point']},
+               "coordinates": [{type: Number, required: true}]
                      },
      }
 ###  [CorrectLocation]
      {
+      "CorrectUserLocation":{
+               "type": {type: String, required: true, enum: ['Point']},
+               "coordinates": [{type: Number, required: false}]
+                     },
      }
 ###  [Service]
      {
-      "Owner": {
-                kind: (enum["Operator,Employee,User"]),
-                item: (_id) the id of the service
-               }
-      "service": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
-    
+      "Service": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
      }
 ###  [ServiceAvailability]
      {
+      "ServiceAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
+      "ServiceNotAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
+     }
      }
 ###  [Reservation]
      {
+      "ReservAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
+      "ReservNotAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
      }
 ###  [Alert]
      {
