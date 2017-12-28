@@ -1,53 +1,70 @@
 ###  [User]
      {
-      "name" (string),
-      "phoneNumbers" : ([_id]),
+      "Name" :(string),
+      "PhoneNumbers" : ([_id]),
      } 
 ###  [Registration(embedded)]
      {
-       "owner": {
+       "Owner": {
                  "kind": {type: String, required: true, enum: ['Operator']},
                  "item": { type: schema.ObjectId, refPath: "owner.kind" }
                 }
-       "firstName": {type: String, required: true},
-       "lastName": {type: String, required: true},
-       "phoneNumbers": {type: String, required: true},
-       "email": {type: String, required: true},      
-       "addressesLine1": {type: String, required: true},
-       "addressesLine2": {type: String, required: false},
-       "city": {type: String, required: true},
-       "province": {type: String, required: false},
-       "state": {type: String, required: false},
-       "country": {type: String, required: true},
-       "postalCode": {type: String, required: true},
-       "paymentMethod": {type: schema.ObjectId, ref: 'Payment'},
+       "FirstName": {type: String, required: true},
+       "LastName": {type: String, required: true},
+       "PhoneNumbers": {type: String, required: true},
+       "Email": {type: String, required: true},      
+       "AddressesLine1": {type: String, required: true},
+       "AddressesLine2": {type: String, required: false},
+       "City": {type: String, required: true},
+       "Province": {type: String, required: false},
+       "State": {type: String, required: false},
+       "Country": {type: String, required: true},
+       "PostalCode": {type: String, required: true},
+       "PaymentMethod": {type: schema.ObjectId, ref: 'Payment'},
       }
 ###  [Verification (embedded)]
      {
+      "PhoneVerification" : ([_id]),
+      "EmailVerification" : ([_id]),
      }
 ###  [Payment (embedded)]
      {
-      "owner": {
+      "Owner": {
                 kind: (enum["Operator"]),
                 item: (_id) the id of the owner
                }
-      "cardNumber": {type: String, required: true},
-      "expireDate": {type: String, required: true},
-      "securityCode": {type: String, required: true},
+      "CardNumber": {type: String, required: true},
+      "ExpireDate": {type: String, required: true},
+      "SecurityCode": {type: String, required: true},
      }
 ###  [Location (embedded)]
      {
-       "owner": {
+       "UserLocation":{
+           "owner": {
                 kind: (enum["Operator,Employee,User"]),
                 item: (_id) the id of the owner
-      "type": {type: String, required: true, enum: ['Point']},
-      "coordinates": [{type: Number, required: true}]
+                "type": {type: String, required: true, enum: ['Point']},
+                "coordinates": [{type: Number, required: true}]
+                     },
+        "EmpLocation":{
+           "owner": {
+                kind: (enum["Operator,Employee,User"]),
+                item: (_id) the id of the owner
+                "type": {type: String, required: true, enum: ['Point']},
+                "coordinates": [{type: Number, required: true}]
+                     },
      }
 ###  [CorrectLocation]
      {
      }
 ###  [Service]
      {
+      "Owner": {
+                kind: (enum["Operator,Employee,User"]),
+                item: (_id) the id of the service
+               }
+      "service": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
+    
      }
 ###  [ServiceAvailability]
      {
@@ -63,23 +80,31 @@
                 kind: (enum["user", "operator", "employee"]),
                 item: (_id: The senders id )
                }
-     "status" (enum["Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help"])
+     "Status" (enum["Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help"])
      }
 ###  [Ranking]
      {
+      "UserRanking": {type: number, required: true},
+      "EmpRanking": {type: number, required: true},
      }
 ###  [Invitation]
      {
+      "Invitation": {type: string},
      }
 ###  [PromoCode (embedded)]
      {
+       "PromoCode": {type: string},
      }
 ###  [Claim]
      {
+      "UserClaim": {type: string},
+      "EmpCalim": {type: string},
      }
 
 ###  [Employee]
      {
+      "Name" :(string),
+      "PhoneNumbers" : ([_id]),
      }
 ###  [Statuses]
        {
@@ -100,6 +125,6 @@
       "type": (enum["image" , "video", "audio"]),
       "addressId" (_id),
       "owner": {
-       kind: (enum["user", "operator"]),
-       item: (_id) the id of the owner
-     }
+                kind: (enum["user", "operator"]),
+                item: (_id) the id of the owner
+               }
