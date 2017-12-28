@@ -60,10 +60,10 @@
      "content" (string, media),
      "content-type" (enum["text", "media"]),
      "sender": {
-                kind: (enum["user", "community"]),
+                kind: (enum["user", "operator", "employee"]),
                 item: (_id: The senders id )
                }
-     "status" (enum["Moving", "Arrived", "Engaged", "Canceled", "Finished","Help"])
+     "status" (enum["Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help"])
      }
 ###  [Ranking]
      {
@@ -83,12 +83,13 @@
      }
 ###  [Statuses]
        {
-        "Moving": Means that the employee is start moving to the requested destination
-        "Arrived": Means that the employee is arrived at requested destination
-        "Engaged": Means the employee is starting services
-        "Finished": Means the employee is finished services
-        "Canceled": Means the employee is canceled services
-        "Help": Means that employee need further assistance from Operator
+        "Moving": Means that the employee is start moving to the requested destination.
+        "Arrived": Means that the employee is arrived at requested destination.
+        "Engaged": Means the employee is starting services.
+        "Finished": Means the employee is finished services.
+        "Canceled": Means the employee is canceled services.
+        "Delayed": Means the employee is not on time for a service.
+        "Help": Means that employee need further assistance from Operator.
       }
 
 ###  [Operator]
