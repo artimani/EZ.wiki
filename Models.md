@@ -27,6 +27,9 @@
       "PhoneVerification" : ([_id]),
       "EmailVerification" : ([_id]),
      }
+###  [PicAnalysis(embedded)]
+     {
+     }
 ###  [Payment (embedded)]
      {
       "Owner": {
@@ -36,6 +39,18 @@
       "CardNumber": {type: String, required: true},
       "ExpireDate": {type: String, required: true},
       "SecurityCode": {type: String, required: true},
+      "PayHistory":{
+                         "Owner": {
+                                   kind: (enum["Operator","User"]),
+                                   item: (_id) the id of the owner
+                                  }
+                       }
+      "PayModif":{
+                         "Owner": {
+                                   kind: (enum["Operator","User"]),
+                                   item: (_id) the id of the owner
+                                  }
+                       }
      }
 ###  [Location (embedded)]
      {
@@ -63,12 +78,16 @@
      {
       "ServiceAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
       "ServiceNotAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
+      "ServiceCancel": {"type":[ "service1", "Service2", "Service3" ] },
      }
      }
 ###  [Reservation]
      {
       "ReservAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
-      "ReservNotAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
+      "ReservNotAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: },
+      "ReservTime": {"type":[ "service1", "Service2", "Service3" ]  , required: },
+      "ReservDate": {"type":[ "service1", "Service2", "Service3" ]  , required: },
+      "ReservLocation": {"type":[ "service1", "Service2", "Service3" ]  , required: },
      }
 ###  [Alert]
      {
@@ -95,8 +114,15 @@
      }
 ###  [Claim]
      {
-      "UserClaim": {type: string},
-      "EmpCalim": {type: string},
+    "UserClaim" : [(_id) the id of the users who participate in the claim],
+    "EmpClaim" : [(_id) the id of the employee who participate in the claim],
+     Description: {type: String, required: false},
+     AvatarId: {type: String, required: true},
+     "owner": {
+              kind: (enum["Operator"]),
+              item: (_id) the id of the owner
+              },
+    "Message" ([_id]) This is a stack where the new messages are added on top.,
      }
 
 ###  [Employee]
