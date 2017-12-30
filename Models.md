@@ -20,13 +20,15 @@
       }
 ###  [Verification (embedded)]
      {
-      in this part the User Phone and Email has to be verified 
+      phone validation through verification code and email validation through link
+      
       "PhoneVerif" : ([_id]),
       "EmailVerif" : ([_id]),
      }
 ###  [Payment (embedded)]
      {
       In this Part User should be able to Register/Modify/Delete the payment method
+      
       "Owner": {
                 kind: (enum["Operator"]),
                 item: (_id) the id of the owner
@@ -54,6 +56,8 @@
      }
 ###  [User]
      {
+      In this part user have access to his space,
+
       "Name" :(string),
       "PhoneNumbers" : ([_id]),
      } 
@@ -99,12 +103,12 @@
      2.  Alert Received by (User/Employee/Operator)
 
      {
-    "UserAlertS" [(_id) enum("Canceled", "Claim","Rate","Help")]
+    "UserAlertS" [(_id) enum("Service" ,"Reservation", "Canceled ", "Claim", "Rate", "Help")]
     "EmpAlertS"[(_id) enum("Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help"])
-    "OperAlertS"[(_id) enum("Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","claim","PromCode","PayBack"])
-    "UserAlertR"[(_id) enum(""Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help"])
-    "EmpAlertR"[(_id) enum("Canceled", "Service","Help"])
-    "OperAlertR"[(_id) enum("Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help","Claim",])
+    "OperAlertS"[(_id) enum("Service", "Reservation", "Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","claim","PromCode","PayBack"])
+    "UserAlertR"[(_id) enum("Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help"])
+    "EmpAlertR"[(_id) enum("Service", "Reservation", "Canceled", "Help"])
+    "OperAlertR"[(_id) enum("Service", "Reservation", "Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help","Claim",])
 
      "content" (string, media),
      "content-type" (enum["text", "media"]),
@@ -138,6 +142,8 @@
 
 ###  [Employee]
      {
+      In this part Employee has his/her space
+
       "Name" :(string),
       "PhoneNumbers" : ([_id]),
 
@@ -155,6 +161,8 @@
 
 ###  [Operator]
      {
+      In this part Operator have full access to the program, can control and manage all users and Employees.
+     
      }
 ###  [Assets]
      {
