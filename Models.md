@@ -20,11 +20,13 @@
       }
 ###  [Verification (embedded)]
      {
+      in this part the User Phone and Email has to be verified 
       "PhoneVerif" : ([_id]),
       "EmailVerif" : ([_id]),
      }
 ###  [Payment (embedded)]
      {
+      In this Part User should be able to Register/Modify/Delete the payment method
       "Owner": {
                 kind: (enum["Operator"]),
                 item: (_id) the id of the owner
@@ -48,6 +50,7 @@
      }
 ###  [PicAnalysis(embedded)]
      {
+      In this Part user must be able to take a photo of card and system import the data to the application
      }
 ###  [User]
      {
@@ -92,8 +95,8 @@
      }
 ###  [Alert]
     This part contains 2 section
-     1.  Alert which has been Sent by (User/Employee/Operator)
-     2.  Alert which has been Received by (User/Employee/Operator)
+     1.  Alert Sent by (User/Employee/Operator)
+     2.  Alert Received by (User/Employee/Operator)
 
      {
     "UserAlertS" [(_id) enum("Canceled", "Claim","Rate","Help")]
