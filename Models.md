@@ -1,8 +1,4 @@
-###  [User]
-     {
-      "Name" :(string),
-      "PhoneNumbers" : ([_id]),
-     } 
+
 ###  [Registration(embedded)]
      {
        "Owner": {
@@ -24,11 +20,8 @@
       }
 ###  [Verification (embedded)]
      {
-      "PhoneVerification" : ([_id]),
-      "EmailVerification" : ([_id]),
-     }
-###  [PicAnalysis(embedded)]
-     {
+      "PhoneVerif" : ([_id]),
+      "EmailVerif" : ([_id]),
      }
 ###  [Payment (embedded)]
      {
@@ -51,7 +44,16 @@
                                    item: (_id) the id of the owner
                                   }
                        }
+       "PayBack" {}
      }
+###  [PicAnalysis(embedded)]
+     {
+     }
+###  [User]
+     {
+      "Name" :(string),
+      "PhoneNumbers" : ([_id]),
+     } 
 ###  [Location (embedded)]
      {
        "UserLocation":{
@@ -65,7 +67,7 @@
      }
 ###  [CorrectLocation]
      {
-      "CorrectUserLocation":{
+      "CorUserLoc":{
                "type": {type: String, required: true, enum: ['Point']},
                "coordinates": [{type: Number, required: false}]
                      },
@@ -76,28 +78,34 @@
      }
 ###  [ServiceAvailability]
      {
-      "ServiceAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
-      "ServiceNotAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
-      "ServiceCancel": {"type":[ "service1", "Service2", "Service3" ] },
+      "ServAvail": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
+      "ServNotAvail": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
+      "ServCancel": {"type":[ "service1", "Service2", "Service3" ] },
      }
-     }
-###  [Reservation]
+ ###  [Reservation]
      {
-      "ReservAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
-      "ReservNotAvailible": {"type":[ "service1", "Service2", "Service3" ]  , required: },
+      "ReservAvail": {"type":[ "service1", "Service2", "Service3" ]  , required: true},
+      "ReservNotAvail": {"type":[ "service1", "Service2", "Service3" ]  , required: },
       "ReservTime": {"type":[ "service1", "Service2", "Service3" ]  , required: },
       "ReservDate": {"type":[ "service1", "Service2", "Service3" ]  , required: },
-      "ReservLocation": {"type":[ "service1", "Service2", "Service3" ]  , required: },
+      "ReservLoc": {"type":[ "service1", "Service2", "Service3" ]  , required: },
      }
 ###  [Alert]
+    This part contains 2 section
+     1.  Alert which has been Sent by (User/Employee/Operator)
+     2.  Alert which has been Received by (User/Employee/Operator)
+
      {
+    "UserAlertS" [(_id) enum("Canceled", "Claim","Rate","Help")]
+    "EmpAlertS"[(_id) enum("Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help"])
+    "OperAlertS"[(_id) enum("Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","claim","PromCode","PayBack"])
+    "UserAlertR"[(_id) enum(""Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help"])
+    "EmpAlertR"[(_id) enum("Canceled", "Service","Help"])
+    "OperAlertR"[(_id) enum("Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help","Claim",])
+
      "content" (string, media),
      "content-type" (enum["text", "media"]),
-     "sender": {
-                kind: (enum["user", "operator", "employee"]),
-                item: (_id: The senders id )
-               }
-     "Status" (enum["Moving", "Arrived", "Engaged", "Canceled", "Finished","Delayed","Help"])
+
      }
 ###  [Ranking]
      {
@@ -129,6 +137,7 @@
      {
       "Name" :(string),
       "PhoneNumbers" : ([_id]),
+
      }
 ###  [Statuses]
        {
