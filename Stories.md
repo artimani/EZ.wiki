@@ -33,7 +33,7 @@
 * As an Employee, I need to be able to decline the request due to the inappropriate request.`the rejection will go to operator and operator will handle the further decision`
 * As an Employee, I need to be able to send the photos as a approval to the Operator when I finished my job.
 
-**Operator**
+**Operator (Need to have different type of Operator)**
 * As an Operator, I need to be able to monitor all the employee`in Real Time Location, Employee status, Active employee`.
 * As an Operator, I need to be able to create Employee Profile.
 * As an Operator, I need to be able to remove a service.
